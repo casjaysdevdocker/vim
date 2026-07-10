@@ -19,8 +19,8 @@ dockermgr update vim
 ## Install and run container
   
 ```shell
-dockerHome="/var/lib/srv/$USER/docker/casjaysdevdocker/vim/vim/latest/rootfs"
-mkdir -p "/var/lib/srv/$USER/docker/vim/rootfs"
+dockerHome="/srv/$USER/docker/casjaysdevdocker/vim/vim/latest/rootfs"
+mkdir -p "/srv/$USER/docker/vim/rootfs"
 git clone "https://github.com/dockermgr/vim" "$HOME/.local/share/CasjaysDev/dockermgr/vim"
 cp -Rfva "$HOME/.local/share/CasjaysDev/dockermgr/vim/rootfs/." "$dockerHome/"
 docker run -d \
@@ -47,8 +47,8 @@ services:
       - TZ=America/New_York
       - HOSTNAME=vim
     volumes:
-      - "/var/lib/srv/$USER/docker/casjaysdevdocker/vim/vim/latest/rootfs/data:/data:z"
-      - "/var/lib/srv/$USER/docker/casjaysdevdocker/vim/vim/latest/rootfs/config:/config:z"
+      - "/srv/$USER/docker/casjaysdevdocker/vim/vim/latest/rootfs/data:/data:z"
+      - "/srv/$USER/docker/casjaysdevdocker/vim/vim/latest/rootfs/config:/config:z"
     ports:
       - 80:80
     restart: always
